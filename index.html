@@ -28,6 +28,7 @@
           <p class="hero-desc">
             I build software that starts with how people actually feel — not just what they need to do. TPM at Meta by day. Founder of TalkCents by conviction. Dad of two, husband, and always working on something.
           </p>
+          <p class="hero-line">I build apps — some in code, some in conversation.</p>
           <div class="hero-cta">
             <a href="#contact" class="btn-primary">Let's connect</a>
             <a href="#apps" class="btn-ghost">See what I'm building</a>
@@ -44,7 +45,7 @@
       <div class="container">
         <div class="now-inner">
           <span class="now-dot"></span>
-          <p><strong>Currently building:</strong> TalkCents is live and growing — 50+ people on the waitlist. DinnerDeck and PRoof are in personal testing and open for others to try.</p>
+          <p><strong>Currently building:</strong> TalkCents is live on the App Store and open for testing, with 50+ people on the waitlist. DinnerDeck and PRoof are in personal testing and open for others to try.</p>
         </div>
       </div>
     </section>
@@ -53,23 +54,30 @@
     <section class="apps" id="apps">
       <div class="container">
         <p class="section-label">Projects</p>
-        <h2 class="section-title">What I'm building</h2>
+        <h2 class="section-title">What I build</h2>
+        <p class="apps-intro">TalkCents is the flagship. Everything below is the same builder at work — some of it written in code, some of it built inside Muse, my AI agent, by describing what I wanted.</p>
+        <div class="filter-chips" role="group" aria-label="Filter projects">
+          <button type="button" class="chip is-active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="app">Apps</button>
+          <button type="button" class="chip" data-filter="muse">Built with Muse</button>
+        </div>
 
         <div class="apps-grid">
 
-          <a class="app-card featured" href="https://www.usetalkcents.com" target="_blank" rel="noopener noreferrer">
+          <a class="app-card featured" data-kind="app" href="https://www.usetalkcents.com" target="_blank" rel="noopener noreferrer">
             <div class="app-card-top">
               <img class="app-icon" src="./app_icons/TalkCents_Icon.png" alt="TalkCents app icon" width="44" height="44" />
-              <span class="status-badge live">Live</span>
+              <span class="status-badge live">Live — App Store</span>
             </div>
             <h3 class="app-name">TalkCents</h3>
             <p class="app-tagline">Financial wellness that starts with emotional safety — not spreadsheets.</p>
-            <p class="app-detail">Built on the belief that how you feel about money matters as much as the math. Phase-based learning, AI coach Penny, and Plaid-connected insights.</p>
+            <p class="app-detail">Financial wellness that starts with emotional safety, not spreadsheets. TalkCents is built for the paycheck-to-paycheck month: it matches your bills to the paycheck that covers them and gives you one honest number — what you can safely spend between now and payday — so the month stops living in your head. Penny, your AI companion, reads your real spending each day and turns it into one practical step. Because people don't avoid money because they're bad at it. They avoid it because it feels bad to look at. Know your number, and the month takes care of itself.</p>
+            <p class="app-use"><strong>How you'd use it:</strong> Link your accounts, check your number each morning, and take one practical step a day from Penny.</p>
             <div class="app-tags">
               <span class="tag">Fintech</span>
               <span class="tag">Plaid</span>
-              <span class="tag">AI coach</span>
-              <span class="tag">Phase-based</span>
+              <span class="tag">Safe-to-spend</span>
+              <span class="tag">AI companion</span>
             </div>
             <div class="app-traction">
               <i class="ti ti-users"></i> 50+ signups
@@ -77,14 +85,15 @@
             <span class="app-link">usetalkcents.com <i class="ti ti-arrow-up-right"></i></span>
           </a>
 
-          <a class="app-card" href="https://dinner-deck.vercel.app" target="_blank" rel="noopener noreferrer">
+          <a class="app-card" data-kind="app" href="https://dinner-deck.vercel.app" target="_blank" rel="noopener noreferrer">
             <div class="app-card-top">
               <img class="app-icon" src="./app_icons/DinnerDeck_Icon.png" alt="DinnerDeck app icon" width="44" height="44" />
-              <span class="status-badge testing">Personal Testing — Try it</span>
+              <span class="status-badge testing">Web app</span>
             </div>
             <h3 class="app-name">DinnerDeck</h3>
             <p class="app-tagline">AI-powered family meal planning for the whole week.</p>
-            <p class="app-detail">Started as a solution to the daily "what's for dinner?" problem. Week planner, recipe import, grocery list generation.</p>
+            <p class="app-detail">DinnerDeck plans your family's meals for the whole week — one tap can suggest all seven dinners. Import recipes from the web, swap anything you don't like, and it builds the grocery list for you, already split by store and aisle — so "what's for dinner?" stops being a daily question.</p>
+            <p class="app-use"><strong>How you'd use it:</strong> Plan once on Sunday, shop from the list it made, and stop thinking about dinner by Tuesday.</p>
             <div class="app-tags">
               <span class="tag">Family</span>
               <span class="tag">Meal planning</span>
@@ -93,14 +102,15 @@
             <span class="app-link">dinner-deck.vercel.app <i class="ti ti-arrow-up-right"></i></span>
           </a>
 
-          <a class="app-card" href="https://pr-oof-workout-app.vercel.app" target="_blank" rel="noopener noreferrer">
+          <a class="app-card" data-kind="app" href="https://pr-oof-workout-app.vercel.app" target="_blank" rel="noopener noreferrer">
             <div class="app-card-top">
               <img class="app-icon" src="./app_icons/PRoof_icon.png" alt="PRoof app icon" width="44" height="44" />
-              <span class="status-badge testing">Personal Testing — Try it</span>
+              <span class="status-badge testing">Web app</span>
             </div>
             <h3 class="app-name">PRoof</h3>
-            <p class="app-tagline">Personal workout tracker with progressive overload built in.</p>
-            <p class="app-detail">Built because I needed something simple at the gym. PPL program seeding, PR tracking, and progressive overload logic.</p>
+            <p class="app-tagline">Personal workout tracker built around a push/pull/legs program.</p>
+            <p class="app-detail">PRoof is a workout tracker built around a push/pull/legs program. Sign up and your first week is already planned — log sets, reps, weight, and effort, and it tracks your personal records for every lift, celebrating each new one. An AI coach is built in for form cues and advice when you're stuck.</p>
+            <p class="app-use"><strong>How you'd use it:</strong> Start today's workout, log your sets between rests, and chase the next PR.</p>
             <div class="app-tags">
               <span class="tag">Fitness</span>
               <span class="tag">PWA</span>
@@ -111,29 +121,20 @@
 
         </div>
         <p class="apps-footnote">More apps in the pipeline. This page grows as I build.</p>
-      </div>
-    </section>
 
     <!-- ─── MUSE SPACES ───────────────────────────────── -->
-    <section class="muse-spaces" id="muse">
-      <div class="container">
-        <p class="section-label">Muse Spaces</p>
-        <h2 class="section-title">There's more than one way to build an app</h2>
-        <p class="muse-intro">
-          My other apps are code I wrote and shipped. These three I built by describing them — they're Spaces inside Muse, my AI agent, and I use them every week. Steal the prompts and build your own.
-        </p>
-        <p class="muse-callout">
-          New to <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>? It's Meta's personal AI agent — free to download on the App Store, Google Play, and the web. If you've got a phone, you've got the workshop.
-        </p>
+    <p class="subsection-label" id="muse" data-kind="muse-label">Built with Muse — there's more than one way to build an app. These three are Spaces inside Muse, and I use them every week. Steal the prompts and build your own.</p>
 
         <div class="muse-list">
 
-          <article class="muse-card">
+          <article class="muse-card" data-kind="muse">
             <div class="muse-card-header">
               <h3 class="muse-name">Fitness Tracker</h3>
               <span class="muse-category">Health & fitness</span>
+              <span class="platform-badge">Built with Muse</span>
             </div>
-            <p class="muse-desc">Programs, set-by-set logging, and swapping an exercise mid-workout without losing your sets.</p>
+            <p class="muse-desc">My personal training log, built inside Muse. It runs my push/pull/legs program, carries last session's numbers forward as this session's starting point, matches finished workouts with Apple Health, and lets me swap an exercise mid-workout when the gym is busy.</p>
+            <p class="muse-use"><strong>How you'd use it:</strong> Start from the prompt below and it's yours — your program, your history, your stats, in one place.</p>
 
             <div class="space-gallery" data-gallery>
               <img
@@ -191,12 +192,14 @@
             </details>
           </article>
 
-          <article class="muse-card">
+          <article class="muse-card" data-kind="muse">
             <div class="muse-card-header">
               <h3 class="muse-name">Meal Prep & Grocery Planner</h3>
               <span class="muse-category">Household</span>
+              <span class="platform-badge">Built with Muse</span>
             </div>
-            <p class="muse-desc">Our family's week of food, planned once — recipes in, grocery list out.</p>
+            <p class="muse-desc">Our family's food system. The week gets planned once — batch cooks and leftovers included — every recipe carries its macros and its source, and the grocery list builds itself from the plan, already split by store.</p>
+            <p class="muse-use"><strong>How you'd use it:</strong> Tell it your household and how you like to cook; it plans the week around your actual life.</p>
 
             <div class="space-gallery" data-gallery>
               <img
@@ -254,12 +257,14 @@
             </details>
           </article>
 
-          <article class="muse-card">
+          <article class="muse-card" data-kind="muse">
             <div class="muse-card-header">
               <h3 class="muse-name">Book Summary Library</h3>
               <span class="muse-category">Learning</span>
+              <span class="platform-badge">Built with Muse</span>
             </div>
-            <p class="muse-desc">My reading list as a podcast — every book becomes a six-episode audio series, plus a week of ways to actually absorb it.</p>
+            <p class="muse-desc">My reading list, turned into audio. Every book becomes a six-episode podcast-style series, plus a week of ways to absorb it — a debate episode, a real person's story, teaching practice, conversation rehearsal — and a book club that argues back instead of agreeing with me.</p>
+            <p class="muse-use"><strong>How you'd use it:</strong> Add a book, listen at the gym or on a drive, and ask it questions when something doesn't sit right.</p>
 
             <div class="space-gallery" data-gallery>
               <img
@@ -312,6 +317,16 @@
     </section>
 
     <!-- ─── ABOUT ─────────────────────────────────────── -->
+    <section class="build-yours" id="build">
+      <div class="container">
+        <p class="section-label">Build yours</p>
+        <h2 class="section-title">Want an app like these?</h2>
+        <p class="build-yours-body">The three Muse Spaces above weren't written in code — I described what I wanted, and Muse built them. This is newer technology that anyone with a phone already has access to, and most people don't know it yet. I build this way every day. Bring me the thing you keep doing by hand — the planning, the tracking, the organizing — and I can help you turn it into a Space that fits your life. No app store, no development team, no waiting.</p>
+        <p class="muse-callout">New to <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>? It's Meta's personal AI agent — free to download on the App Store, Google Play, and the web. If you've got a phone, you've got the workshop.</p>
+        <a href="#contact" class="btn-primary">Let's talk</a>
+      </div>
+    </section>
+
     <section class="about" id="about">
       <div class="container about-inner">
 
@@ -469,7 +484,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <p class="footer-name">Dwight Hudson</p>
-        <p class="footer-note">All three apps built by one person, for real problems. No VC funding. No team. Just a builder who keeps shipping.</p>
+        <p class="footer-note">Every app here was built by one person, for real problems. No VC funding. No team. Just a builder who keeps shipping.</p>
         <p class="footer-copy">© 2025 Dwight Hudson · builtbydwight.com</p>
       </div>
     </footer>
@@ -524,5 +539,19 @@
     });
   </script>
 
+  <script>
+    document.querySelectorAll('.filter-chips .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.filter-chips .chip').forEach(function (c) { c.classList.remove('is-active'); });
+        chip.classList.add('is-active');
+        var filter = chip.getAttribute('data-filter');
+        document.querySelectorAll('[data-kind]').forEach(function (el) {
+          var kind = el.getAttribute('data-kind');
+          var show = filter === 'all' || kind === filter || (filter === 'muse' && kind === 'muse-label');
+          el.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
