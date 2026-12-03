@@ -120,7 +120,10 @@
         <p class="section-label">Muse Spaces</p>
         <h2 class="section-title">There's more than one way to build an app</h2>
         <p class="muse-intro">
-          TalkCents, DinnerDeck, and PRoof are traditional apps — I wrote the code, shipped them, and anyone can sign up and use them today. But lately I've also been building inside Muse, where the 'code' is a conversation. I describe what I want, and Muse builds me a working app (a Space) that lives right in my chat. Below are three I use every week — and I'm giving you the exact prompts I started with, so you can paste one into Muse and build your own version today, customized to your life.
+          My other apps are code I wrote and shipped. These three I built by describing them — they're Spaces inside Muse, my AI agent, and I use them every week. Steal the prompts and build your own.
+        </p>
+        <p class="muse-callout">
+          New to <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>? It's Meta's personal AI agent — free to download on the App Store, Google Play, and the web. If you've got a phone, you've got the workshop.
         </p>
 
         <div class="muse-list">
@@ -130,16 +133,62 @@
               <h3 class="muse-name">Fitness Tracker</h3>
               <span class="muse-category">Health & fitness</span>
             </div>
-            <p class="muse-desc">My full workout tracker. Programs split into push, pull, and legs days, set-by-set logging, and the one feature every gym app should have: swapping an exercise mid-workout without losing the sets I've already done.</p>
-            <div class="muse-prompt-block">
-              <div class="muse-prompt-top">
-                <span class="muse-prompt-label">Starter prompt</span>
-                <button type="button" class="copy-prompt-btn" data-copy-target="prompt-fitness">
-                  <i class="ti ti-copy"></i> Copy prompt
+            <p class="muse-desc">Programs, set-by-set logging, and swapping an exercise mid-workout without losing your sets.</p>
+
+            <div class="space-gallery" data-gallery>
+              <img
+                class="space-gallery-main"
+                data-main
+                src="./muse_assets/spaces/fitness-main.png"
+                alt="Fitness Tracker Space — today's workout screen"
+              />
+              <p class="space-gallery-caption" data-caption>Today's workout picks itself — Legs A is up: 6 exercises, 20 sets, about 48 minutes.</p>
+              <div class="space-gallery-thumbs" role="group" aria-label="Fitness Tracker screenshots">
+                <button
+                  type="button"
+                  class="space-thumb is-active"
+                  data-src="./muse_assets/spaces/fitness-main.png"
+                  data-caption="Today's workout picks itself — Legs A is up: 6 exercises, 20 sets, about 48 minutes."
+                  data-alt="Fitness Tracker Space — today's workout screen"
+                  aria-pressed="true"
+                >
+                  <img src="./muse_assets/spaces/fitness-main.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  class="space-thumb"
+                  data-src="./muse_assets/spaces/fitness-program.png"
+                  data-caption="Inside a program: sets, reps, and rest for every lift, last time's numbers carried forward, and a Swap button on every exercise."
+                  data-alt="Fitness Tracker Space — program detail screen"
+                  aria-pressed="false"
+                >
+                  <img src="./muse_assets/spaces/fitness-program.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  class="space-thumb"
+                  data-src="./muse_assets/spaces/fitness-history.png"
+                  data-caption="Finished workouts, matched with Apple Health — calories, heart rate, and duration for every session."
+                  data-alt="Fitness Tracker Space — workout history screen"
+                  aria-pressed="false"
+                >
+                  <img src="./muse_assets/spaces/fitness-history.png" alt="" />
                 </button>
               </div>
-              <pre class="muse-prompt" id="prompt-fitness">Build me a fitness tracker: workout programs split into push, pull, and legs days; an exercise library I can add to over time; logging for sets, reps, and weight on every exercise; a way to swap an exercise mid-workout without losing sets I've already logged; and a history of completed workouts I can look back on. Keep it fast to use mid-workout, with big tap targets.</pre>
             </div>
+
+            <details class="muse-prompt-details">
+              <summary>See the prompt</summary>
+              <div class="muse-prompt-block">
+                <div class="muse-prompt-top">
+                  <span class="muse-prompt-label">Starter prompt</span>
+                  <button type="button" class="copy-prompt-btn" data-copy-target="prompt-fitness">
+                    <i class="ti ti-copy"></i> Copy prompt
+                  </button>
+                </div>
+                <pre class="muse-prompt" id="prompt-fitness">Build me a fitness tracker: workout programs split into push, pull, and legs days; an exercise library I can add to over time; logging for sets, reps, and weight on every exercise; a way to swap an exercise mid-workout without losing sets I've already logged; and a history of completed workouts I can look back on. Keep it fast to use mid-workout, with big tap targets.</pre>
+              </div>
+            </details>
           </article>
 
           <article class="muse-card">
@@ -147,16 +196,62 @@
               <h3 class="muse-name">Meal Prep & Grocery Planner</h3>
               <span class="muse-category">Household</span>
             </div>
-            <p class="muse-desc">How my family actually eats. I plan the week once — a Sunday batch cook plus a few dinners — and it builds my grocery list for me. No more standing in the store trying to remember what we needed.</p>
-            <div class="muse-prompt-block">
-              <div class="muse-prompt-top">
-                <span class="muse-prompt-label">Starter prompt</span>
-                <button type="button" class="copy-prompt-btn" data-copy-target="prompt-meal">
-                  <i class="ti ti-copy"></i> Copy prompt
+            <p class="muse-desc">Our family's week of food, planned once — recipes in, grocery list out.</p>
+
+            <div class="space-gallery" data-gallery>
+              <img
+                class="space-gallery-main"
+                data-main
+                src="./muse_assets/spaces/meal-main.png"
+                alt="Meal Prep &amp; Grocery Planner Space — weekly plan screen"
+              />
+              <p class="space-gallery-caption" data-caption>The week at a glance: every day's meals with daily macro totals, fresh cooks and leftovers side by side.</p>
+              <div class="space-gallery-thumbs" role="group" aria-label="Meal Prep screenshots">
+                <button
+                  type="button"
+                  class="space-thumb is-active"
+                  data-src="./muse_assets/spaces/meal-main.png"
+                  data-caption="The week at a glance: every day's meals with daily macro totals, fresh cooks and leftovers side by side."
+                  data-alt="Meal Prep &amp; Grocery Planner Space — weekly plan screen"
+                  aria-pressed="true"
+                >
+                  <img src="./muse_assets/spaces/meal-main.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  class="space-thumb"
+                  data-src="./muse_assets/spaces/meal-recipe.png"
+                  data-caption="A recipe page with macros, servings, and its source — one tap sends the ingredients to the grocery list."
+                  data-alt="Meal Prep &amp; Grocery Planner Space — recipe detail screen"
+                  aria-pressed="false"
+                >
+                  <img src="./muse_assets/spaces/meal-recipe.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  class="space-thumb"
+                  data-src="./muse_assets/spaces/meal-groceries.png"
+                  data-caption="The grocery list builds itself from the plan, already split by store: bulk at Sam's Club, fresh at Harris Teeter."
+                  data-alt="Meal Prep &amp; Grocery Planner Space — grocery list screen"
+                  aria-pressed="false"
+                >
+                  <img src="./muse_assets/spaces/meal-groceries.png" alt="" />
                 </button>
               </div>
-              <pre class="muse-prompt" id="prompt-meal">Build me a meal planning app: a weekly planner for breakfasts, lunches, and dinners; a recipe library where each recipe has ingredients, servings, and nutrition info; the ability to drop recipes into the week and automatically build one combined grocery list from everything planned; and support for batch cooking, where one cooking session covers multiple meals. My household is 2 adults and 2 kids, and the kids eat what we eat.</pre>
             </div>
+
+            <details class="muse-prompt-details">
+              <summary>See the prompt</summary>
+              <div class="muse-prompt-block">
+                <div class="muse-prompt-top">
+                  <span class="muse-prompt-label">Starter prompt</span>
+                  <button type="button" class="copy-prompt-btn" data-copy-target="prompt-meal">
+                    <i class="ti ti-copy"></i> Copy prompt
+                  </button>
+                </div>
+                <pre class="muse-prompt" id="prompt-meal">Build me a meal planning app: a weekly planner for breakfasts, lunches, and dinners; a recipe library where each recipe has ingredients, servings, and nutrition info; the ability to drop recipes into the week and automatically build one combined grocery list from everything planned; and support for batch cooking, where one cooking session covers multiple meals. My household is 2 adults and 2 kids, and the kids eat what we eat.</pre>
+              </div>
+            </details>
           </article>
 
           <article class="muse-card">
@@ -164,23 +259,55 @@
               <h3 class="muse-name">Book Summary Library</h3>
               <span class="muse-category">Learning</span>
             </div>
-            <p class="muse-desc">I learn better by listening than reading, so I turned my reading list into a podcast. Every book becomes a six-episode audio series, and my week with a book includes a debate episode, a real person's story, and practice conversations. This is the one I'm building my 2027 reading around.</p>
-            <div class="muse-prompt-block">
-              <div class="muse-prompt-top">
-                <span class="muse-prompt-label">Starter prompt</span>
-                <button type="button" class="copy-prompt-btn" data-copy-target="prompt-book">
-                  <i class="ti ti-copy"></i> Copy prompt
+            <p class="muse-desc">My reading list as a podcast — every book becomes a six-episode audio series, plus a week of ways to actually absorb it.</p>
+
+            <div class="space-gallery" data-gallery>
+              <img
+                class="space-gallery-main"
+                data-main
+                src="./muse_assets/spaces/books-main.png"
+                alt="Book Summary Library Space — shelf screen"
+              />
+              <p class="space-gallery-caption" data-caption>The shelf: every book is a six-episode audio series, with listening progress saved.</p>
+              <div class="space-gallery-thumbs" role="group" aria-label="Book Summary Library screenshots">
+                <button
+                  type="button"
+                  class="space-thumb is-active"
+                  data-src="./muse_assets/spaces/books-main.png"
+                  data-caption="The shelf: every book is a six-episode audio series, with listening progress saved."
+                  data-alt="Book Summary Library Space — shelf screen"
+                  aria-pressed="true"
+                >
+                  <img src="./muse_assets/spaces/books-main.png" alt="" />
+                </button>
+                <button
+                  type="button"
+                  class="space-thumb"
+                  data-src="./muse_assets/spaces/books-detail.png"
+                  data-caption="Inside a book: six episodes, a full-week listening plan, and an honest check of how solid the summary's sources are."
+                  data-alt="Book Summary Library Space — book detail screen"
+                  aria-pressed="false"
+                >
+                  <img src="./muse_assets/spaces/books-detail.png" alt="" />
                 </button>
               </div>
-              <pre class="muse-prompt" id="prompt-book">Build me a book summary library: I add a book by title, and you produce a six-episode audio summary series (10–15 minutes each) covering its essence, key points, and best quotes, in a conversational two-host podcast style. Organize my books into categories and shelves (currently reading / finished), save my listening position per episode, and let me ask questions about any episode and get answers back in both audio and text.</pre>
             </div>
+
+            <details class="muse-prompt-details">
+              <summary>See the prompt</summary>
+              <div class="muse-prompt-block">
+                <div class="muse-prompt-top">
+                  <span class="muse-prompt-label">Starter prompt</span>
+                  <button type="button" class="copy-prompt-btn" data-copy-target="prompt-book">
+                    <i class="ti ti-copy"></i> Copy prompt
+                  </button>
+                </div>
+                <pre class="muse-prompt" id="prompt-book">Build me a book summary library: I add a book by title, and you produce a six-episode audio summary series (10–15 minutes each) covering its essence, key points, and best quotes, in a conversational two-host podcast style. Organize my books into categories and shelves (currently reading / finished), save my listening position per episode, and let me ask questions about any episode and get answers back in both audio and text.</pre>
+              </div>
+            </details>
           </article>
 
         </div>
-
-        <p class="muse-closing">
-          Same builder, two ways of building. If you try one of these prompts, I'd love to hear what you made — my links are at the top of this page.
-        </p>
       </div>
     </section>
 
@@ -350,6 +477,32 @@
   </main>
 
   <script>
+    document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+      var main = gallery.querySelector('[data-main]');
+      var caption = gallery.querySelector('[data-caption]');
+      var thumbs = gallery.querySelectorAll('.space-thumb');
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          var src = thumb.getAttribute('data-src');
+          var nextCaption = thumb.getAttribute('data-caption');
+          var alt = thumb.getAttribute('data-alt');
+          if (!src || !main) return;
+
+          main.setAttribute('src', src);
+          if (alt) main.setAttribute('alt', alt);
+          if (caption && nextCaption) caption.textContent = nextCaption;
+
+          thumbs.forEach(function (other) {
+            other.classList.remove('is-active');
+            other.setAttribute('aria-pressed', 'false');
+          });
+          thumb.classList.add('is-active');
+          thumb.setAttribute('aria-pressed', 'true');
+        });
+      });
+    });
+
     document.querySelectorAll('.copy-prompt-btn').forEach(function (button) {
       button.addEventListener('click', async function () {
         var targetId = button.getAttribute('data-copy-target');
