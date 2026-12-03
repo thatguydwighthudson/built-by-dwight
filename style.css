@@ -540,3 +540,24 @@ a    { color: inherit; text-decoration: none; }
   max-width: 720px; margin-bottom: 1rem;
 }
 .build-yours .btn-primary { display: inline-block; margin-top: .5rem; text-decoration: none; }
+
+/* ─── v8: fixes pass ───────────────────────────────────── */
+.muse-inline-icon {
+  width: 20px; height: 20px; border-radius: 5px;
+  vertical-align: -4px; margin-right: 8px;
+}
+.build-yours-img {
+  width: 100%; max-width: 720px; height: auto; display: block;
+  border-radius: var(--radius-lg); border: 1px solid var(--border-md);
+  margin-bottom: 1.5rem;
+}
+.followup-intro { font-size: 13.5px; color: var(--text-2); line-height: 1.65; margin-bottom: 4px; }
+.followup-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; padding: 9px 0; border-top: 1px solid var(--border);
+}
+.followup-text { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+.followup-row .copy-prompt-btn { flex: 0 0 auto; }
+
+.space-gallery-main.crop-meal { aspect-ratio: 860 / 1428; object-fit: cover; object-position: top center; }
+.space-gallery-main.crop-books { aspect-ratio: 860 / 1076; object-fit: cover; object-position: top center; }
