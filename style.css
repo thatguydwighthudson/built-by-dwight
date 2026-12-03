@@ -558,3 +558,6 @@ a    { color: inherit; text-decoration: none; }
 }
 .followup-text { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
 .followup-row .copy-prompt-btn { flex: 0 0 auto; }
+
+.space-gallery-main.crop-meal { aspect-ratio: 860 / 1428; object-fit: cover; object-position: top center; }
+.space-gallery-main.crop-books { aspect-ratio: 860 / 1076; object-fit: cover; object-position: top center; }

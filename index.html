@@ -123,7 +123,7 @@
         <p class="apps-footnote">More apps in the pipeline. This page grows as I build.</p>
 
     <!-- ─── MUSE SPACES ───────────────────────────────── -->
-    <p class="subsection-label" id="muse" data-kind="muse-label"><img class="muse-inline-icon" src="./muse_assets/muse-icon.png" alt="Muse logo" />Built with Muse — there's more than one way to build an app. These three are Spaces inside Muse, and I use them every week. Steal the prompts and build your own.</p>
+    <p class="subsection-label" id="muse" data-kind="muse-label"><img class="muse-inline-icon" src="https://play-lh.googleusercontent.com/qDQUfohqN-eZh_a_YuWYlTsBPwjgrayoh2-Nf9o49kzN5Yjwk4yTyNUIFRI3o3PYks5lVAgEPrEPvFRYqxLP" alt="Muse logo" />Built with Muse — there's more than one way to build an app. These three are Spaces inside Muse, and I use them every week. Steal the prompts and build your own.</p>
 
         <div class="muse-list">
 
@@ -225,9 +225,9 @@
 
             <div class="space-gallery" data-gallery>
               <img
-                class="space-gallery-main"
+                class="space-gallery-main crop-meal"
                 data-main
-                src="./muse_assets/spaces/meal-main.webp"
+                src="./muse_assets/spaces/meal-main.png"
                 alt="Meal Prep &amp; Grocery Planner Space — weekly plan screen"
               />
               <p class="space-gallery-caption" data-caption>The week at a glance: every day's meals with daily macro totals, fresh cooks and leftovers side by side.</p>
@@ -235,12 +235,13 @@
                 <button
                   type="button"
                   class="space-thumb is-active"
-                  data-src="./muse_assets/spaces/meal-main.webp"
+                  data-crop="meal"
+                  data-src="./muse_assets/spaces/meal-main.png"
                   data-caption="The week at a glance: every day's meals with daily macro totals, fresh cooks and leftovers side by side."
                   data-alt="Meal Prep &amp; Grocery Planner Space — weekly plan screen"
                   aria-pressed="true"
                 >
-                  <img src="./muse_assets/spaces/meal-main.webp" alt="" />
+                  <img src="./muse_assets/spaces/meal-main.png" alt="" />
                 </button>
                 <button
                   type="button"
@@ -312,9 +313,9 @@
 
             <div class="space-gallery" data-gallery>
               <img
-                class="space-gallery-main"
+                class="space-gallery-main crop-books"
                 data-main
-                src="./muse_assets/spaces/books-main.webp"
+                src="./muse_assets/spaces/books-main.png"
                 alt="Book Summary Library Space — shelf screen"
               />
               <p class="space-gallery-caption" data-caption>The shelf: every book is a six-episode audio series, with listening progress saved.</p>
@@ -322,12 +323,13 @@
                 <button
                   type="button"
                   class="space-thumb is-active"
-                  data-src="./muse_assets/spaces/books-main.webp"
+                  data-crop="books"
+                  data-src="./muse_assets/spaces/books-main.png"
                   data-caption="The shelf: every book is a six-episode audio series, with listening progress saved."
                   data-alt="Book Summary Library Space — shelf screen"
                   aria-pressed="true"
                 >
-                  <img src="./muse_assets/spaces/books-main.webp" alt="" />
+                  <img src="./muse_assets/spaces/books-main.png" alt="" />
                 </button>
                 <button
                   type="button"
@@ -387,7 +389,7 @@
       <div class="container">
         <p class="section-label">Build yours</p>
         <h2 class="section-title">Want an app like these?</h2>
-        <img class="build-yours-img" src="./muse_assets/muse-meta.jpg" alt="The Muse mascot at work on a laptop" />
+        <img class="build-yours-img" src="https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg" alt="The Muse mascot at work on a laptop" />
         <p class="build-yours-body">The three Muse Spaces above weren't written in code — I described what I wanted, and Muse built them. This is newer technology that anyone with a phone already has access to, and most people don't know it yet. I build this way every day. Bring me the thing you keep doing by hand — the planning, the tracking, the organizing — and I can help you turn it into a Space that fits your life. And if you're not sure how to describe what you want, that's the part I do best — I build the prompts with you. No app store, no development team, no waiting.</p>
         <p class="muse-callout">New to <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">Muse</a>? It's Meta's personal AI agent — one free app for iPhone, Android, and the web. The Spaces above aren't separate apps: they're built inside Muse, by describing what you want, and they live there, ready whenever you open it. Anyone can build their own the same way — if you've got a phone, you've got the workshop.</p>
         <a href="#contact" class="btn-primary">Let's talk</a>
@@ -572,6 +574,9 @@
           if (!src || !main) return;
 
           main.setAttribute('src', src);
+          main.classList.remove('crop-meal', 'crop-books');
+          var crop = thumb.getAttribute('data-crop');
+          if (crop) main.classList.add('crop-' + crop);
           if (alt) main.setAttribute('alt', alt);
           if (caption && nextCaption) caption.textContent = nextCaption;
 
