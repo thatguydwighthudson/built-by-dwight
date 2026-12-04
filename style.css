@@ -601,3 +601,48 @@ a    { color: inherit; text-decoration: none; }
   .hero-photo img { aspect-ratio: 1/1; }
   .about-photo { aspect-ratio: 1/1; }
 }
+
+/* ─── v10: nested app accordions + screenshot rows ─────── */
+.app-acc {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--bg-2); margin-bottom: .75rem; overflow: hidden;
+}
+.acc-body .app-acc:last-child { margin-bottom: 0; }
+.app-acc summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+}
+.app-acc summary::-webkit-details-marker { display: none; }
+.app-acc summary::after {
+  content: '›'; font-size: 20px; line-height: 1; color: var(--text-3);
+  transition: transform .2s; margin-left: auto;
+}
+.app-acc[open] summary::after { transform: rotate(90deg); }
+.app-acc summary:hover .app-acc-name { color: var(--accent); }
+.app-acc-icon { width: 34px; height: 34px; border-radius: 8px; }
+.app-acc-name { font-size: 16px; font-weight: 600; color: var(--text-1); transition: color .15s; }
+.app-acc-line { font-size: 13.5px; color: var(--text-2); flex: 1 1 240px; }
+.app-acc-body { padding: 0 1.25rem 1.25rem; }
+.app-acc-body .status-badge { margin-bottom: .75rem; }
+.app-lead { font-size: 16.5px; line-height: 1.55; color: var(--text-1); margin-bottom: .75rem; }
+.how h4 {
+  font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text-3); margin: 1.25rem 0 .75rem;
+}
+.shot-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.shot-row figure { width: 160px; margin: 0; }
+.shot-row img {
+  width: 100%; display: block; border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.shot-row figcaption { font-size: 12.5px; line-height: 1.45; color: var(--text-2); margin-top: 6px; }
+.how-steps { padding-left: 1.25rem; color: var(--text-2); line-height: 1.6; }
+.how-steps li { margin-bottom: .35rem; }
+.how-steps strong { color: var(--text-1); }
+.visit-btn {
+  display: inline-block; margin-top: 1rem; padding: .55rem 1.15rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text-1); text-decoration: none; font-size: 14px;
+}
+.visit-btn:hover { border-color: var(--accent); color: var(--accent); }
