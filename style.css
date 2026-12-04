@@ -652,3 +652,27 @@ a    { color: inherit; text-decoration: none; }
   width: 100%; display: block; border-radius: var(--radius-lg);
   margin: .25rem 0 1rem;
 }
+
+/* ─── v12: motion ──────────────────────────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-text { animation: rise .7s ease both; }
+.hero-photo { animation: rise .7s ease .12s both; }
+
+.reveal {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+.space-gallery-main { transition: opacity .16s ease; }
+.space-gallery-main.swap-out { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-text, .hero-photo { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .space-gallery-main { transition: none; }
+}

@@ -585,12 +585,18 @@
           var alt = thumb.getAttribute('data-alt');
           if (!src || !main) return;
 
-          main.setAttribute('src', src);
-          main.classList.remove('crop-meal', 'crop-books');
-          var crop = thumb.getAttribute('data-crop');
-          if (crop) main.classList.add('crop-' + crop);
-          if (alt) main.setAttribute('alt', alt);
-          if (caption && nextCaption) caption.textContent = nextCaption;
+          main.classList.add('swap-out');
+          window.setTimeout(function () {
+            main.setAttribute('src', src);
+            main.classList.remove('crop-meal', 'crop-books');
+            var crop = thumb.getAttribute('data-crop');
+            if (crop) main.classList.add('crop-' + crop);
+            if (alt) main.setAttribute('alt', alt);
+            if (caption && nextCaption) caption.textContent = nextCaption;
+            var done = function () { main.classList.remove('swap-out'); };
+            main.addEventListener('load', done, { once: true });
+            window.setTimeout(done, 450);
+          }, 160);
 
           thumbs.forEach(function (other) {
             other.classList.remove('is-active');
@@ -623,5 +629,82 @@
     });
   </script>
 
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Accordion glide: animate the body open/closed instead of snapping.
+      if (!reduced) {
+        document.querySelectorAll('details').forEach(function (d) {
+          var summary = d.querySelector('summary');
+          var content = summary ? summary.nextElementSibling : null;
+          if (!summary || !content) return;
+          summary.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (d.dataset.animating) return;
+            d.dataset.animating = '1';
+            var finish = function () {
+              content.style.cssText = '';
+              delete d.dataset.animating;
+            };
+            if (d.open) {
+              var start = content.offsetHeight;
+              content.style.overflow = 'hidden';
+              content.style.height = start + 'px';
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  content.style.transition = 'height .32s ease';
+                  content.style.height = '0px';
+                });
+              });
+              var closed = function () {
+                d.open = false;
+                finish();
+              };
+              content.addEventListener('transitionend', closed, { once: true });
+              window.setTimeout(function () { if (d.dataset.animating) closed(); }, 420);
+            } else {
+              d.open = true;
+              var target = content.scrollHeight;
+              content.style.overflow = 'hidden';
+              content.style.height = '0px';
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  content.style.transition = 'height .32s ease';
+                  content.style.height = target + 'px';
+                });
+              });
+              content.addEventListener('transitionend', finish, { once: true });
+              window.setTimeout(function () { if (d.dataset.animating) finish(); }, 420);
+            }
+          });
+        });
+      }
+
+      // Scroll reveal: fade and rise as things enter the screen.
+      if (!reduced && 'IntersectionObserver' in window) {
+        var targets = document.querySelectorAll(
+          '.section-label, .section-title, .apps-intro, .apps-footnote, .acc-group, .about-inner, .contact-card, .stack-grid > *, .now-inner'
+        );
+        var byParent = new Map();
+        targets.forEach(function (el) {
+          el.classList.add('reveal');
+          var siblings = byParent.get(el.parentElement) || 0;
+          byParent.set(el.parentElement, siblings + 1);
+          el.style.transitionDelay = Math.min(siblings * 70, 280) + 'ms';
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        targets.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
 </body>
 </html>
